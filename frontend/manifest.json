@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Timestamp Search",
+  "description": "동영상 내용을 검색하여 타임스탬프를 찾아주는 확장 프로그램",
+  "version": "1.0.0",
+  "background": {
+    "service_worker": "./background/background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:3001/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["lib/fuse.min.js", "./content/content.js"],
+      "css": ["./content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
